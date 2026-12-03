@@ -1,0 +1,14 @@
+{
+  "name": "game-studios",
+  "version": "1.3.0",
+  "description": "Claude Code Game Studios: 49 game-dev agents, 70+ skills, hooks and rules. Run /game-studios:install in a project to set the studio up there.",
+  "author": {
+    "name": "Claude Code Game Studios contributors",
+    "url": "https://github.com/sonatvaika/Claude-Code-Game-Studios"
+  },
+  "homepage": "https://github.com/sonatvaika/Claude-Code-Game-Studios",
+  "repository": "https://github.com/sonatvaika/Claude-Code-Game-Studios",
+  "license": "MIT",
+  "keywords": ["game-development", "agents", "skills", "godot", "unity", "unreal", "web"],
+  "skills": ["./plugin/skills/"]
+}

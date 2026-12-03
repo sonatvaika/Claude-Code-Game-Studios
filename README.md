@@ -86,6 +86,7 @@ clutter, not evidence.
 ## Table of Contents
 
 - [Getting Started](#getting-started)
+- [Install as a Claude Code plugin](#install-as-a-claude-code-plugin)
 - [Engines](#engines)
 - [Configuration](#configuration)
 - [Upgrading](#upgrading)
@@ -139,6 +140,68 @@ Hooks fail gracefully if optional tools are missing — you just lose validation
    - `/brainstorm` — explore game ideas from scratch
    - `/setup-engine godot 4.7` — configure an engine if you already know you want one
    - `/project-stage-detect` — analyze an existing project
+
+## Install as a Claude Code plugin
+
+Cloning is one way in. The repository is also a Claude Code **plugin
+marketplace**, so you can add the studio to a project you already have, from
+the Claude Code CLI, the desktop app or Claude Code on the web.
+
+**1. Add the plugin** (in a Claude Code session):
+
+```text
+/plugin marketplace add sonatvaika/Claude-Code-Game-Studios
+/plugin install game-studios@claude-code-game-studios
+```
+
+On Claude Code 2.1.275 or later, one line does both:
+`/plugin install game-studios --marketplace sonatvaika/Claude-Code-Game-Studios`.
+From a shell, the same commands are `claude plugin marketplace add …` and
+`claude plugin install …`.
+
+**2. Set the studio up in your project.** Open Claude Code in the project's
+root folder and run:
+
+```text
+/game-studios:install
+```
+
+It shows what it will copy (`.claude/` with the agents, skills, hooks and
+rules, plus `CLAUDE.md`, `project.yaml`, `design/`, `docs/`, `production/`,
+`src/`), asks before writing, and **never overwrites a file you already have**.
+If your project has its own `CLAUDE.md`, it is kept and Claude offers to merge
+the studio's sections into it.
+
+**3. Start a new session**, then type `/start` or `/prototype` with your idea.
+Hooks, permission rules, agents and skills load only at session start.
+
+**Why a copy, not just the plugin?** Every skill and hook reads `.claude/…`,
+`project.yaml` and `CLAUDE.md` from the project root, and the studio's
+permission rules and hooks only apply from the project's own
+`.claude/settings.json`. So the plugin's job is to put the framework in the
+project once; after that the project carries it.
+
+### On Claude Code on the web
+
+A cloud session starts from a fresh clone of your repository, and it does not
+add plugin marketplaces listed in the repository's settings. So the reliable
+way to have the studio in every cloud session is:
+
+1. Run the install once, in a cloud session or on your machine, as above.
+2. **Commit and push** the files it added.
+
+Every later cloud session on that repository then has the agents, skills and
+hooks, with no plugin to install. (Using this repository as a template, as in
+[Setup](#setup), gets you the same result from the start.)
+
+### Updating
+
+`/game-studios:install --update` replaces the framework-owned files
+(`.claude/`, `UPGRADING.md`, `CHANGELOG.md`) with the plugin's version, after a
+preview. It never touches `CLAUDE.md`, `project.yaml` or your `design/`,
+`docs/`, `production/` and `src/` files. Update the plugin first
+(`/plugin marketplace update claude-code-game-studios`), and read
+[UPGRADING.md](UPGRADING.md) if you edited files under `.claude/`.
 
 ## Engines
 

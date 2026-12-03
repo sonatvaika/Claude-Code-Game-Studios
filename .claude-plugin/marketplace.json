@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-code-game-studios",
+  "description": "Claude Code Game Studios, installable as a Claude Code plugin.",
+  "owner": {
+    "name": "sonatvaika",
+    "url": "https://github.com/sonatvaika"
+  },
+  "plugins": [
+    {
+      "name": "game-studios",
+      "source": "./",
+      "description": "Sets up the Claude Code Game Studios framework (agents, skills, hooks, rules, project.yaml) in the current project.",
+      "category": "development"
+    }
+  ]
+}

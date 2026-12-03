@@ -8,6 +8,21 @@ existing project on the older config files.
 
 ---
 
+## [Unreleased]
+
+### Install as a Claude Code plugin
+
+**The repository is now a Claude Code plugin marketplace.** `/plugin install
+game-studios --marketplace sonatvaika/Claude-Code-Game-Studios` adds the
+`game-studios` plugin, and `/game-studios:install` copies the framework into
+the current project after a preview, never overwriting an existing file
+(`--update` replaces only `.claude/`, `UPGRADING.md` and `CHANGELOG.md`). On
+Claude Code on the web, install once and commit the files so every cloud
+session has the studio. See the README's
+[Install as a Claude Code plugin](README.md#install-as-a-claude-code-plugin).
+
+---
+
 ## [1.3.0] — 2026-11-09
 
 **"Make me a game" is the main road: `/prototype` asks a few questions, writes a
